@@ -38,7 +38,6 @@ brews=(
   lunar
   monitorcontrol
   muzzle
-  private-eye
   satellite-eyes
   docker
   docker-compose
@@ -193,7 +192,7 @@ echo "Setting up bash prompt ..."
 chsh -s /bin/bash
 
 echo "Installing secondary packages ..."
-install 'pip3 install --upgrade' "${pips[@]}"
+install 'pip3 install --upgrade --break-system-packages' "${pips[@]}"
 install 'gem install' "${gems[@]}"
 install 'npm install --global --force' "${npms[@]}"
 
@@ -201,7 +200,7 @@ echo "Installing fonts ..."
 install 'brew install' "${fonts[@]}"
 
 echo "Updating packages ..."
-pip3 install --upgrade pip setuptools wheel
+pip3 install --upgrade --break-system-packages pip setuptools wheel
 if [[ -z "${CI}" ]]; then
   m update install all
 fi
