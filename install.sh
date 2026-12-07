@@ -7,6 +7,7 @@ brews=(
   dropbox
   firefox
   google-chrome
+  macshot
   rectangle
   stats
   spotify
