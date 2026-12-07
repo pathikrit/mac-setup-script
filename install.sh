@@ -3,11 +3,9 @@
 brews=(
   # Install some stuff before others so we can start settings things up!
   
-  # Software
-  dropbox
-  firefox
-  google-chrome
-  macshot
+  # Basic Software
+  dropbox  
+  google-chrome  
   rectangle
   stats
   spotify
@@ -31,12 +29,14 @@ brews=(
   gh
   git-lfs
 
-  # Software
+  # Misc. Software
+  firefox
   adobe-acrobat-pro
   expressvpn
   iina
   itsycal
   lunar
+  macshot
   monitorcontrol
   muzzle
   satellite-eyes
