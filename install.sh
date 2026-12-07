@@ -3,10 +3,9 @@
 brews=(
   # Install some stuff before others so we can start settings things up!
   
-  # Software
-  dropbox
-  firefox
-  google-chrome
+  # Basic Software
+  dropbox  
+  google-chrome  
   rectangle
   stats
   spotify
@@ -15,7 +14,7 @@ brews=(
   # AI
   claude-code
   codex
-  orca
+  t3-code
 
   # Programming Languages
   bash
@@ -30,15 +29,16 @@ brews=(
   gh
   git-lfs
 
-  # Software
+  # Misc. Software
+  firefox
   adobe-acrobat-pro
   expressvpn
   iina
   itsycal
   lunar
+  macshot
   monitorcontrol
   muzzle
-  private-eye
   satellite-eyes
   docker
   docker-compose
@@ -46,13 +46,13 @@ brews=(
   # Command line tools
   coreutils  
   findutils
-  "fontconfig --universal"      
-  "gnu-sed --with-default-names"
+  fontconfig      
+  gnu-sed
   gpg  
-  "imagemagick --with-webp"
+  imagemagick
   tmux  
-  "vim --with-override-system-vi"
-  "wget --with-iri"  
+  vim
+  wget  
 )
 
 pips=(
@@ -160,16 +160,6 @@ else
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
 
-echo "Installing SDKs ..."
-curl -s "https://get.sdkman.io" | bash
-# shellcheck source=/dev/null
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-for sdk in "${sdks[@]}"
-do
-  # shellcheck disable=SC2086
-  sdk install ${sdk}
-done
-sdk current
 echo "Installing NVM ..."
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
@@ -198,16 +188,15 @@ echo "Setting up bash prompt ..."
 chsh -s /bin/bash
 
 echo "Installing secondary packages ..."
-install 'pip3 install --upgrade' "${pips[@]}"
+install 'pip3 install --upgrade --break-system-packages --ignore-installed' "${pips[@]}"
 install 'gem install' "${gems[@]}"
 install 'npm install --global --force' "${npms[@]}"
 
 echo "Installing fonts ..."
-brew tap homebrew/cask-fonts
 install 'brew install' "${fonts[@]}"
 
 echo "Updating packages ..."
-pip3 install --upgrade pip setuptools wheel
+pip3 install --upgrade --break-system-packages --ignore-installed pip setuptools wheel
 if [[ -z "${CI}" ]]; then
   m update install all
 fi

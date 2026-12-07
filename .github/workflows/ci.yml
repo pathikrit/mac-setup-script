@@ -13,12 +13,11 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: Cleanup env
         run: |
-         rm /usr/local/bin/aws*
-         rm /usr/local/bin/go*
+         rm -f /usr/local/bin/aws* /usr/local/bin/go*
 
       - name: Set my defaults
         run: ./defaults.sh
@@ -27,7 +26,9 @@ jobs:
         run: ./install.sh
 
       - name: Shellcheck
-        run: shellcheck *.sh
+        run: |
+          brew install shellcheck
+          shellcheck *.sh
 
       - name: Upgrade packages
         run: ./install.sh
