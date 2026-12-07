@@ -159,11 +159,6 @@ else
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
 
-echo "Installing SDKs ..."
-curl -s "https://get.sdkman.io" | bash
-# shellcheck source=/dev/null
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk current
 echo "Installing NVM ..."
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 
