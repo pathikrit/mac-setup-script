@@ -10,11 +10,12 @@ brews=(
   stats
   spotify
   visual-studio-code
+  1password
+  1password-cli
 
   # AI
   claude-code
   codex
-  t3-code
 
   # Programming Languages
   bash
