@@ -11,6 +11,7 @@ brews=(
   spotify
   visual-studio-code
   1password
+  rex-app
 
   # AI
   claude-code
@@ -35,15 +36,12 @@ brews=(
   # Misc. Software
   firefox
   adobe-acrobat-pro
-  expressvpn
   iina
   itsycal
-  lunar
   macshot
   monitorcontrol
   muzzle
   satellite-eyes
-  ghostty
   wifiman
   zoom
 
