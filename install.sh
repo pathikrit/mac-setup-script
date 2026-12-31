@@ -207,7 +207,7 @@ install 'brew install' "${fonts[@]}"
 echo "Updating packages ..."
 pip3 install --upgrade --break-system-packages --ignore-installed pip setuptools wheel
 if [[ -z "${CI}" ]]; then
-  softwareupdate --install --all
+  sudo softwareupdate --install --all
 fi
 
 if [[ -z "${CI}" ]]; then
