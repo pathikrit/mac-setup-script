@@ -22,6 +22,7 @@ brews=(
   python3
   node
   nvm  
+  yarn
   python
   ruby    
 
@@ -41,6 +42,11 @@ brews=(
   monitorcontrol
   muzzle
   satellite-eyes
+  ghostty
+  wifiman
+  microsoft-outlook
+  microsoft-excel
+  microsoft-powerpoint
   docker
   docker-compose
   
@@ -54,6 +60,7 @@ brews=(
   tmux  
   vim
   wget  
+  render
 )
 
 pips=(
@@ -102,6 +109,13 @@ git_configs=(
 fonts=(
   font-fira-code
   font-source-code-pro
+)
+
+# Not installable via Homebrew
+manual_installs=(
+  "Kindle: https://apps.apple.com/us/app/id302584613"
+  "Muse: https://muse.ai" # Homebrew cask is disabled since it needs a signed download URL
+  "Between: no longer listed on the Mac App Store; check your App Store purchases"
 )
 
 ######################################## End of app list ########################################
@@ -178,8 +192,6 @@ echo "Setting up bash aliases ..."
 cat >> ~/.bashrc << 'EOF'
 
 alias del='mv -t ~/.Trash/'
-alias ls='exa -l'
-alias cat=bat
 alias gmaster='git fetch origin && git checkout $(git rev-parse --abbrev-ref origin/HEAD | sed "s|origin/||") && git merge --ff-only @{u}'
 EOF
 # https://github.com/twolfson/sexy-bash-prompt
@@ -199,12 +211,12 @@ install 'brew install' "${fonts[@]}"
 echo "Updating packages ..."
 pip3 install --upgrade --break-system-packages --ignore-installed pip setuptools wheel
 if [[ -z "${CI}" ]]; then
-  m update install all
+  softwareupdate --install --all
 fi
 
 if [[ -z "${CI}" ]]; then
-  echo "Install following software from the App Store"
-  mas list
+  echo "Install the following software manually:"
+  printf '  %s\n' "${manual_installs[@]}"
 fi
 
 if [[ -z "${CI}" ]]; then
