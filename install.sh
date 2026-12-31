@@ -11,7 +11,6 @@ brews=(
   spotify
   visual-studio-code
   1password
-  1password-cli
 
   # AI
   claude-code
@@ -22,8 +21,11 @@ brews=(
   python3
   node
   nvm  
+  yarn
   python
-  ruby    
+  ruby
+  docker
+  docker-compose
 
   # Git
   git
@@ -41,8 +43,13 @@ brews=(
   monitorcontrol
   muzzle
   satellite-eyes
-  docker
-  docker-compose
+  ghostty
+  wifiman
+  zoom
+
+  # Software CLIs
+  1password-cli
+  render
   
   # Command line tools
   coreutils  
@@ -53,7 +60,7 @@ brews=(
   imagemagick
   tmux  
   vim
-  wget  
+  wget
 )
 
 pips=(
@@ -178,8 +185,6 @@ echo "Setting up bash aliases ..."
 cat >> ~/.bashrc << 'EOF'
 
 alias del='mv -t ~/.Trash/'
-alias ls='exa -l'
-alias cat=bat
 alias gmaster='git fetch origin && git checkout $(git rev-parse --abbrev-ref origin/HEAD | sed "s|origin/||") && git merge --ff-only @{u}'
 EOF
 # https://github.com/twolfson/sexy-bash-prompt
@@ -199,12 +204,7 @@ install 'brew install' "${fonts[@]}"
 echo "Updating packages ..."
 pip3 install --upgrade --break-system-packages --ignore-installed pip setuptools wheel
 if [[ -z "${CI}" ]]; then
-  m update install all
-fi
-
-if [[ -z "${CI}" ]]; then
-  echo "Install following software from the App Store"
-  mas list
+  sudo softwareupdate --install --all
 fi
 
 if [[ -z "${CI}" ]]; then
