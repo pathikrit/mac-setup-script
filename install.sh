@@ -111,11 +111,6 @@ fonts=(
   font-source-code-pro
 )
 
-# Not installable via Homebrew
-manual_installs=(
-  "Muse: https://muse.ai" # Homebrew cask is disabled since it needs a signed download URL
-)
-
 ######################################## End of app list ########################################
 set +e
 set -x
@@ -210,11 +205,6 @@ echo "Updating packages ..."
 pip3 install --upgrade --break-system-packages --ignore-installed pip setuptools wheel
 if [[ -z "${CI}" ]]; then
   sudo softwareupdate --install --all
-fi
-
-if [[ -z "${CI}" ]]; then
-  echo "Install the following software manually:"
-  printf '  %s\n' "${manual_installs[@]}"
 fi
 
 if [[ -z "${CI}" ]]; then
