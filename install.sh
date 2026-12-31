@@ -11,7 +11,6 @@ brews=(
   spotify
   visual-studio-code
   1password
-  1password-cli
 
   # AI
   claude-code
@@ -24,7 +23,9 @@ brews=(
   nvm  
   yarn
   python
-  ruby    
+  ruby
+  docker
+  docker-compose
 
   # Git
   git
@@ -45,8 +46,10 @@ brews=(
   ghostty
   wifiman
   zoom
-  docker
-  docker-compose
+
+  # Software CLIs
+  1password-cli
+  render
   
   # Command line tools
   coreutils  
@@ -57,8 +60,7 @@ brews=(
   imagemagick
   tmux  
   vim
-  wget  
-  render
+  wget
 )
 
 pips=(
