@@ -44,9 +44,7 @@ brews=(
   satellite-eyes
   ghostty
   wifiman
-  microsoft-outlook
-  microsoft-excel
-  microsoft-powerpoint
+  zoom
   docker
   docker-compose
   
@@ -113,9 +111,7 @@ fonts=(
 
 # Not installable via Homebrew
 manual_installs=(
-  "Kindle: https://apps.apple.com/us/app/id302584613"
   "Muse: https://muse.ai" # Homebrew cask is disabled since it needs a signed download URL
-  "Between: no longer listed on the Mac App Store; check your App Store purchases"
 )
 
 ######################################## End of app list ########################################
